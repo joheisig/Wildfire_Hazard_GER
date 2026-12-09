@@ -5,14 +5,13 @@ library(dplyr)
 # ====================================================================================================
 # Chunks to single run mosaics (N = 36)
 
-outdir = "output/v2"
-fl = list.files(file.path(outdir, "0_chunks"), pattern = "_RandigOutputs.tif$", full.names = T, recursive = T)
+outdir = "output/v3"
+fl = list.files(file.path("output/v2", "0_chunks"), pattern = "_RandigOutputs.tif$", full.names = T, recursive = T)
 mos_tifs = strsplit(fl, "/") |> purrr::map(~ paste("mosaic", .x[[4]], .x[[5]], .x[[6]], ".tif", sep = "_"))
 
 crs = crs("epsg:3035")
 foa_poly = vect("input/FOA_n7_elevation.gpkg")
 ger = vect("input/de_mainland_etrs.gpkg")  |> terra::aggregate()
-just_checking = F
 sc = "D1L1"
 
 # check for completeness -----------------------
@@ -49,12 +48,13 @@ for (t in 1:length(foa_tif_list)){
     message(basename(t_file))   
     x = lapply(tiles, rast) |> 
       sprc() |> 
-      mosaic(fun = 'max') 
+      mosaic(fun = 'mean') 
     crs(x) = crs
     writeRaster(x, filename = t_file)
   }
 }
-  
+
+
 # FOA TIFs weigthed by WD ---------------------------------------
 
 weight_dir = file.path(outdir, "1_mosaics/Randig/2_WD_weighted")
@@ -91,25 +91,38 @@ for (f in wd_freq$FOA){
         message(f,'-', s,'-', p,'-', length(w_list))
         w_mos = lapply(c(0,90,180,270), function(x) weight_by_wd(x, w_list = w_list)) |> 
           sprc() |> 
-          mosaic(fun = sum) |> 
-          mask(foa_mask) |> 
-          crop(foa_mask, ext=T)
+          mosaic(fun = sum) |> mask(foa_mask) |>  crop(foa_mask, ext=T)
 
-        maxBP = max(values(w_mos$CBP_weighted), na.rm = T)
-        w_mos$CBP_scaled = w_mos$CBP_weighted / maxBP
-        w_mos$CBP_class = classify(w_mos$CBP_scaled, cbp_rcl, include.lowest = T, others = NA, right = F)
-        w_mos$CFL_class = classify(w_mos$CFL_weighted, cfl_rcl, include.lowest = T, others = NA, right = F)
         writeRaster(w_mos, filename = w_file)
       }
     }
   }
 }
 
+
 # Fire Hazard Mosaics ---------------------------------------
 w_tifs = list.files(weight_dir, full.names = T)
 
-burnable = rast("input/landscape/LCP_randig_v3_Germany_epsg3035_100m.tif", lyrs=4) |>
-  mask(ger) |> crop(ger, ext=T)
+# Find maximum CBP
+find_max = function(x){
+  r = rast(x)
+  maxBP = max(values(r$CBP_weighted), na.rm = T)
+  message(basename(x))
+  return(c(name=basename(x), maxBP=maxBP))
+}
+
+max_list = lapply(w_tifs, find_max)
+max_table = do.call(rbind, max_list) |> as.data.frame()
+max_table$maxBP = as.numeric(max_table$maxBP)
+max_table$M = c(rep('D1L1', 3),rep('D2L2', 3),rep('D3L3', 3))
+max_table$W = c(80,90,97)
+max_table$FOA = sapply(foa_poly$name, rep, 9) |> as.vector()
+
+group_by(max_table, M, W) |> summarise(maxBP = max(maxBP))
+
+mBP = max(max_table$maxBP)
+
+burnable = rast("input/landscape/LCP_randig_v3_Germany_epsg3035_100m.tif", lyrs=4) |> mask(ger) |> crop(ger, ext=T)
 burnable = ifel(burnable > 100, 7, 8)
 
 hazard_class = function(bp, fl){
@@ -169,11 +182,16 @@ for (s in c("D1L1","D2L2","D3L3")){
       # mosaic 200 meter overlap with mean, then round CBD/CFL classes to 
       # i) get lower class if x.5
       # ii) get class mean if x.0
-      w_mos = lapply(w_list, rast) |> 
+      w_mos = lapply(w_list, rast, lyrs=c(1,2)) |> 
         sprc() |> 
         mosaic(fun = "mean") |> 
         mask(ger) |> 
         crop(ger, ext=T)
+
+      w_mos$CBP_scaled = w_mos$CBP_weighted / mBP  # same scale for all.
+      w_mos$CBP_class = classify(w_mos$CBP_scaled, cbp_rcl, include.lowest = T, others = NA, right = F)
+      w_mos$CFL_class = classify(w_mos$CFL_weighted, cfl_rcl, include.lowest = T, others = NA, right = F)
+
       w_mos$CBP_class = round(w_mos$CBP_class)
       w_mos$CFL_class = round(w_mos$CFL_class)
       
@@ -350,9 +368,3 @@ for (i in 1:length(fs_list)){
 
   }
 }
-
-
-#====================================================================================================
-# Single run mosaics to weighted averages
-
-read.csv("input/weather/ERA5_WindDir_Freq_RandIG.csv")

@@ -2,22 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Johannes Heisig">
-<meta name="dcterms.date" content="2026-07-01">
 
-<title>Wildfire Hazard in Germany under Worst-Case Condtions</title>
+<title>Wildfire hazard in Germany under worst-case conditions</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,14 +37,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="index_files/libs/quarto-html/anchor.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-2a31e9a06f36f2fdccde1a962df3e206.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="dark">
-<link href="index_files/libs/bootstrap/bootstrap-dark-2a31e9a06f36f2fdccde1a962df3e206.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="index_files/libs/bootstrap/bootstrap-2a31e9a06f36f2fdccde1a962df3e206.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="dark">
+<link href="index_files/libs/bootstrap/bootstrap-962859bc3d2c4e59bfc612617350f401.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="dark">
+<link href="index_files/libs/bootstrap/bootstrap-dark-962859bc3d2c4e59bfc612617350f401.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="index_files/libs/bootstrap/bootstrap-962859bc3d2c4e59bfc612617350f401.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="dark">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/proj4@2.11.0/dist/proj4.js"></script>
@@ -60,7 +62,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Wildfire Hazard in Germany under Worst-Case Condtions</h1>
+<h1 class="title">Wildfire hazard in Germany under worst-case conditions</h1>
 </div>
 
 
@@ -77,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 1, 2026</p>
+      <p class="date">Invalid Date</p>
     </div>
   </div>
   
@@ -93,14 +95,14 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="publication">Publication</h2>
 <p>Here we present the results of our open access publication on wildfire hazard mapping in Germany (currently under review). This website will be updated as soon as the publishing process is completed. All data outputs will then be available for download. In the meantime please cite as:</p>
 <blockquote class="blockquote">
-<p><em>Heisig, J., and Pebesma, E. (2026) Wildfire Hazard in Germany Under Worst-Case Conditions. Under review.</em></p>
+<p><em>Heisig, J. and Pebesma, E.: Wildfire Hazard in Germany Under Worst-Case Conditions, EGUsphere [preprint], <a href="https://doi.org/10.5194/egusphere-2026-4416">https://doi.org/10.5194/egusphere-2026-4416</a>, 2026.</em></p>
 </blockquote>
 <p>See the <a href="#abstract">abstract</a> below for a brief summary of the study.</p>
 </section>
 <section id="wildfire-modeling-outputs" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="wildfire-modeling-outputs">Wildfire Modeling Outputs</h2>
 <div style="text-align: justify;">
-<p>Explore the interactive map below to visualize the wildfire simulation outputs for Germany under intense fire weather conditions, including the near-extreme settings we refer to as ‘worst-case’. Integrated wildfire hazard is a product of conditional burn probability and conditional flame length, which are derived from over 50 million independent fire simulations. Hazard is high if both probability and intensity (flame length) are high. The map allows you to explore the spatial distribution of wildfire hazard across Germany under different wind speed percentiles and fuel moisture scenarios. Changes in fuel moisture have a much stronger effect on hazard than changes in wind speed. Especially vulnerable landscapes can be found in northeastern pine forests, degraded spruce stands (e.g., the Harz Mountains), and open landscapes such as military training areas and subalpine parklands.</p>
+<p>Explore the interactive map to visualize the wildfire simulation outputs for Germany under intense fire weather conditions, including the near-extreme settings we refer to as <em>worst-case</em>. Integrated wildfire hazard is a product of conditional burn probability and conditional flame length, which are derived from over 5 million independent fire simulations per scenario. Both components are availible as continuous and categorized layers. Hazard is high in locations where both probability and intensity (flame length) are high. The map allows you to explore the spatial distribution of wildfire hazard across Germany under different wind speed percentiles and fuel moisture scenarios. Changing fuel moisture within our scenario design has a much stronger effect on hazard than changes in wind speed. Especially vulnerable landscapes can be found in northeastern pine forests, degraded spruce stands (e.g., the Harz Mountains), and open, contiguous landscapes such as military training areas and subalpine parklands.</p>
 </div>
 <div class="column-page">
 
@@ -110,77 +112,14 @@ ul.task-list li input[type="checkbox"] {
 <!-- 2. Javascript leaflet map -->
 <script src="js/map.js"></script>
 
-<div id="legend-container" style="width: 102%; margin-left: 0%;">
-
-  <div id="hazard-legend" style="display: flex; flex-wrap: wrap; justify-content: right; gap: 20px; padding: 15px; font-family: Arial, sans-serif; font-size: 14px; color: #f4f4f4; background: #6b6b6bd3; border: 1px solid #ccc; 
-  ">
-
-    <div style="font-weight: bold; line-height: 1; text-align: center; margin-bottom: 8px;" "=""> Wildfire Hazard &amp; Burn Probability </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #4ADCFF; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Lowest
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #93FFBC; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Lower
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #FAF96A; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Medium
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #F4853B; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Higher
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #E0001B; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Highest
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #7A7A7A; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Unburned
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #CCCCCC; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Unburnable
-    </div>
-
-  </div>
-
-  <div id="flame-legend" style="display: flex; flex-wrap: wrap; justify-content: right; gap: 20px; padding: 15px; font-family: Arial, sans-serif; font-size: 14px; color: #f4f4f4; background: #6b6b6bd3; border: 1px solid #ccc; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">
-
-    <div style="font-weight: bold"> Flame Length </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #4ADCFF; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> &lt;0.6 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #93FFBC; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> 0.6-1.2 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #A4E758; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> 1.2-1.8 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #FAF96A; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> 1.8-2.4 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #F4853B; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> 2.4-3.6 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #E0001B; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> &gt;3.6 m
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #7A7A7A; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Unburned
-    </div>
-    <div style="display: flex; align-items: center;">
-      <span style="display: inline-block; width: 24px; height: 24px; background: #CCCCCC; margin-right: 8px; border: 1px solid #bbb; border-radius: 3px;"></span> Unburnable
-    </div>
-
-  </div>
-
-
-
-</div>
 </div>
 </section>
 <section id="abstract" class="level2">
 <h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
 <div style="text-align: justify;">
-<p>Climate change is amplifying wildfire frequency and intensity in temperate Central Europe, making proactive hazard mapping essential for landscape mitigation. This study evaluates wildfire hazard in Germany under worst-case (i.e., near-maximum) environmental conditions to identify high-priority management zones. The minimum travel time algorithm was used to simulate over 50 million independent fires at a spatial resolution of 100 meters. The landscape was divided into seven distinct climatic fire occurrence areas and evaluated across all combinations of three wind speed percentiles (80th, 90th, and 97th) and three fuel moisture scenarios.</p>
-<p>We quantified hazard by integrating conditional burn probability (CBP) and conditional flame length (CFL). Fuel moisture emerged as the dominant driver of wildfire hazard, with drier conditions dramatically increasing simulated fire sizes and variances, whereas increases in wind speed had a negligible effect. Shrub fuels produced the most extreme fire behavior and frequently generated the longest flame lengths under worst-case conditions. Grass and forest fuels burned less intensely on average, but maximum aridity caused high-hazard forest areas to expand tenfold. Across the landscape, CBP remained highly skewed, revealing that a small number of volatile hotspots burn repeatedly while the vast majority of the country burns infrequently. The hazard map of Germany is dominated primarily by low hazard ratings, which cover large, continuous forest stands with dense overstorey canopies. Elevated hazards are concentrated in the northeast and west. These are represented either as an intensity-driven regime, defined by severe flame lengths, or a frequency-driven regime, characterized by a mix of fast-spreading grass and shrub fuels. The highest hazard ratings occur in open landscapes such as military areas and subalpine parklands, where rapid fire spread greatly increased burn probability. High-hazard zones consistently correlate with low canopy cover and reduced crown bulk density. This structural vulnerability is particularly evident in disturbed regions, where canopy dieback has simultaneously increased surface fuel loads and reduced the sheltering effect that typically dampens wind speeds and evaporation.</p>
-<p>Long-term wildfire mitigation in Germany should focus on high-hazard hotspots where volatile fuel configurations overlap with containment constraints resulting from terrain or unexploded ordnance. As fuels are the only landscape component that humans can actively manipulate, management frameworks must prioritize reducing understorey shrub loads, maintaining closed overstorey canopies, and diversifying forest structure, in order to build resilience against accelerating climate pressures.</p>
+<p>Climate change is increasing the frequency and duration of extreme fire weather in temperate Central Europe, making proactive hazard mapping essential for landscape mitigation. This study provides a first nationally consistent assessment of wildfire hazard in Germany under hypothetical worst-case environmental conditions to identify areas that deserve closer attention. The minimum travel time algorithm was used to simulate over 50 million independent fires at a spatial resolution of 100 × 100 m. The landscape was divided into seven distinct climatic fire occurrence areas and evaluated across all combinations of three wind speed percentiles (80th, 90th, and 97th) and three fuel moisture scenarios. We quantified hazard by integrating conditional burn probability (CBP) and conditional flame length (CFL).</p>
+<p>Within the simulated scenario ranges, fuel moisture emerged as the dominant driver of wildfire hazard, with drier conditions notably increasing simulated fire sizes and variances, whereas increases in wind speed had little effect. Shrub fuels showed more intense fire behavior than grass and forest fuels, generating the longest flames under worst-case conditions. CBP was strongly skewed as few locations burned in many simulated fires, while most of the landscape burned in only a few. The forest area rated higher or highest hazard was about twelve times larger in the driest than in the wettest moisture scenario (at the highest wind speed percentile). The hazard map of Germany is dominated primarily by low hazard ratings, which cover large, continuous forest stands with dense overstorey canopies. Elevated hazard values are concentrated in the northeast and west. These are represented either as an intensity-driven regime, defined by severe flame lengths, or a frequency-driven regime, characterized by a mix of fast-spreading grass and shrub fuels. The highest hazard ratings occur in open landscapes such as military areas and subalpine parklands, where rapid fire spread increased burn probability. High-hazard areas were associated with lower canopy cover and crown bulk density. This pattern is consistent with disturbed regions, where canopy dieback may have increased surface fuel loads and reduced the sheltering effect that typically dampens wind speeds and evaporation.</p>
+<p>Our maps complement meteorological danger indices and can support national-scale prioritization of areas for local investigation with more detailed data. The modeled associations suggest hypotheses for fuel management, such as reducing heavy surface fuel loads and maintaining closed canopies, which remain to be tested.</p>
 </div>
 </section>
 <section id="contact" class="level2">
